@@ -1,0 +1,767 @@
+!<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Services - Home page 1</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+/* =====================================================
+GLOBAL RESET & BASE
+===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #020617;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* =====================================================
+COMMON UTILITIES
+===================================================== */
+section {
+  padding: 100px 8%;
+  position: relative;
+  overflow: hidden;
+}
+
+.highlight {
+  color: #4fd1c5;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  text-align: center;
+  margin-bottom: 60px;
+  font-weight: 700;
+}
+
+/* =====================================================
+SCROLL ANIMATIONS (UP + DOWN)
+===================================================== */
+.section-animate,
+.animate-box,
+.animate-title,
+.animate-text,
+.animate-fade,
+.animate-left,
+.animate-right {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.9s cubic-bezier(.4,0,.2,1);
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-left {
+  transform: translateX(-80px);
+}
+
+.animate-right {
+  transform: translateX(80px);
+}
+
+.animate-left.show,
+.animate-right.show {
+  transform: translateX(0);
+}
+
+/* =====================================================
+HERO SECTION
+===================================================== */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(2,6,23,0.8),
+    rgba(2,6,23,0.9)
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  line-height: 1.2;
+}
+
+.hero-sub {
+  font-size: 1.2rem;
+  margin: 30px auto;
+  opacity: 0.9;
+}
+
+/* =====================================================
+SECTION BACKGROUNDS
+===================================================== */
+.horizontal {
+  background: linear-gradient(135deg, #020617, #061a2f);
+}
+
+.workflow {
+  background: linear-gradient(135deg, #0b132b, #1c2541);
+}
+
+.about {
+  background: linear-gradient(135deg, #020617, #0b1c2d);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+  gap: 60px;
+  align-items: center;
+}
+
+.testimonials {
+  background: linear-gradient(135deg, #0b132b, #1c1f3a);
+}
+
+.services {
+  background: linear-gradient(135deg, #020617, #0e1629);
+}
+
+.why {
+  background: linear-gradient(135deg, #0b132b, #13294b);
+}
+
+.clients {
+  background: linear-gradient(135deg, #020617, #0b1c2d);
+}
+
+.experts {
+  background: linear-gradient(135deg, #0b132b, #1c2541);
+}
+
+.projects {
+  background: linear-gradient(135deg, #020617, #0e1629);
+}
+
+/* =====================================================
+MARQUEE
+===================================================== */
+.horizontal {
+  white-space: nowrap;
+}
+
+.scroll-track {
+  display: inline-flex;
+  gap: 80px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  animation: marquee 18s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* =====================================================
+GRIDS & CARDS
+===================================================== */
+.workflow-grid,
+.services-grid,
+.why-grid,
+.client-grid,
+.expert-grid,
+.project-grid,
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 35px;
+}
+
+.workflow-box,
+.service-box,
+.why-box,
+.client-box,
+.expert-box,
+.project-box,
+.testimonial-box {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: 45px 30px;
+  text-align: center;
+  transition: all 0.45s ease;
+}
+
+.workflow-box:hover,
+.service-box:hover,
+.why-box:hover,
+.client-box:hover,
+.expert-box:hover,
+.project-box:hover,
+.testimonial-box:hover {
+  transform: translateY(-15px) scale(1.04);
+  background: rgba(79,209,197,0.15);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+/* =====================================================
+ABOUT IMAGE
+===================================================== */
+.about-image {
+  height: 420px;
+  border-radius: 30px;
+  background: url("solution2.webp") center/cover no-repeat;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  transition: transform 0.6s ease;
+}
+
+.about-image:hover {
+  transform: scale(1.06) rotate(1deg);
+}
+
+/* =====================================================
+BUTTONS
+===================================================== */
+.btn {
+  padding: 15px 40px;
+  border-radius: 60px;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4fd1c5, #38bdf8);
+  color: #000;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #4fd1c5;
+  color: #4fd1c5;
+}
+
+.btn-accent {
+  background: #4fd1c5;
+  color: #000;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.btn:hover {
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 20px 50px rgba(79,209,197,0.5);
+}
+
+/* Pulse ring */
+.btn-animate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 60px;
+  border: 2px solid rgba(255,255,255,0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* =====================================================
+RESPONSIVE
+===================================================== */
+@media (max-width: 768px) {
+  section {
+    padding: 80px 6%;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .about {
+    gap: 40px;
+  }
+}
+
+/* ================= PAGE LOADER ================= */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0a1f44, #001f2d);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#page-loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Loader box */
+.loader-box {
+  text-align: center;
+  color: #fff;
+  animation: fadeScale 1s ease forwards;
+}
+
+/* Logo text */
+.loader-logo {
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  animation: glowText 2s infinite alternate;
+}
+
+/* Loading bar */
+.loader-bar {
+  width: 220px;
+  height: 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 auto 15px;
+}
+
+.loader-bar span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, #00aaff, #00ffaa);
+  animation: loadingBar 1.5s infinite;
+}
+
+.loader-box p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Animations */
+@keyframes loadingBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px rgba(0,170,255,0.4); }
+  to   { text-shadow: 0 0 25px rgba(0,255,170,0.9); }
+}
+
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+
+</style>
+</head>
+<body>
+
+    <!-- HEADER -->
+<div id="header-placeholder"></div>
+
+<!-- PAGE LOADER -->
+<div id="page-loader">
+  <div class="loader-box">
+    <div class="loader-logo">STACKLY</div>
+    <div class="loader-bar">
+      <span></span>
+    </div>
+    <p>Loading IT Services...</p>
+  </div>
+</div>
+
+<!-- MID CONTENT -->
+
+<!-- =====================================================
+1. HERO SECTION (BG VIDEO + ANIMATED TEXT)
+===================================================== -->
+<section class="hero section-animate">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="itservice2.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span class="line animate-text">Innovative IT Services</span>
+      <span class="line highlight animate-text">Empowering Digital Growth</span>
+    </h1>
+
+    <p class="hero-sub animate-fade">
+      Secure, scalable, and future-ready technology solutions
+      that drive real business impact.
+    </p>
+
+    <button class="btn btn-primary btn-animate"
+      onclick="location.href='404error.html'">
+      Start Your Digital Journey
+    </button>
+  </div>
+</section>
+
+<!-- =====================================================
+2. HORIZONTAL SCROLL SERVICES (LARGE TEXT)
+===================================================== -->
+<section class="horizontal section-animate">
+  <div class="scroll-wrapper">
+    <div class="scroll-track animate-marquee">
+      <span>Cloud Engineering</span>
+      <span>Cyber Security</span>
+      <span>AI & Automation</span>
+      <span>Enterprise Software</span>
+      <span>Mobile App Development</span>
+      <span>DevOps Solutions</span>
+      <span>Data Analytics</span>
+      <span>IT Consulting</span>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+3. WORKFLOW (LARGE COLORFUL BOXES)
+===================================================== -->
+<section class="workflow section-animate">
+  <h2 class="section-title animate-title">
+    Our <span class="highlight">IT Workflow</span>
+  </h2>
+
+  <div class="workflow-grid">
+    <div class="workflow-box animate-box">
+      <h3>01</h3>
+      <p>Requirement Analysis</p>
+    </div>
+    <div class="workflow-box animate-box">
+      <h3>02</h3>
+      <p>Solution Architecture</p>
+    </div>
+    <div class="workflow-box animate-box">
+      <h3>03</h3>
+      <p>Agile Development</p>
+    </div>
+    <div class="workflow-box animate-box">
+      <h3>04</h3>
+      <p>Testing & QA</p>
+    </div>
+    <div class="workflow-box animate-box">
+      <h3>05</h3>
+      <p>Deployment</p>
+    </div>
+    <div class="workflow-box animate-box">
+      <h3>06</h3>
+      <p>Support & Scaling</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+4. ABOUT (IMAGE + CONTENT)
+===================================================== -->
+<section class="about section-animate">
+  <div class="about-image animate-left"></div>
+
+  <div class="about-content animate-right">
+    <h2 class="section-title">
+      About <span class="highlight">Our IT Expertise</span>
+    </h2>
+
+    <p>
+      We help businesses modernize infrastructure, optimize
+      operations, and accelerate innovation through technology.
+    </p>
+
+    <p>
+      From startups to enterprises, our solutions are secure,
+      scalable, and future-proof.
+    </p>
+    <br><br>
+
+    <button class="btn btn-secondary btn-animate"
+      onclick="location.href='404error.html'">
+      Explore Our Company
+    </button>
+  </div>
+</section>
+
+<!-- =====================================================
+5. TESTIMONIALS
+===================================================== -->
+<section class="testimonials section-animate">
+  <h2 class="section-title animate-title">
+    Client <span class="highlight">Testimonials</span>
+  </h2>
+
+  <div class="testimonial-grid">
+    <div class="testimonial-box animate-box">
+      <p>“Outstanding IT solutions with real impact.”</p>
+      <span>Enterprise Client</span>
+    </div>
+
+    <div class="testimonial-box animate-box">
+      <p>“Highly skilled team and exceptional support.”</p>
+      <span>SaaS Founder</span>
+    </div>
+
+    <div class="testimonial-box animate-box">
+      <p>“Reliable, secure, and scalable delivery.”</p>
+      <span>FinTech CTO</span>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+6. CORE SERVICES
+===================================================== -->
+<section class="services section-animate">
+  <h2 class="section-title animate-title">
+    Our <span class="highlight">Core Services</span>
+  </h2>
+
+  <div class="services-grid">
+    <div class="service-box animate-box">Web & App Development</div>
+    <div class="service-box animate-box">Cloud Solutions</div>
+    <div class="service-box animate-box">Cyber Security</div>
+    <div class="service-box animate-box">AI & Automation</div>
+    <div class="service-box animate-box">DevOps Engineering</div>
+    <div class="service-box animate-box">IT Consulting</div>
+  </div>
+<br><br>
+  <button class="btn btn-accent btn-animate"
+    onclick="location.href='404error.html'">
+    View All Services
+  </button>
+</section>
+
+<!-- =====================================================
+7. WHY CHOOSE US
+===================================================== -->
+<section class="why section-animate">
+  <h2 class="section-title animate-title">
+    Why <span class="highlight">Choose Us</span>
+  </h2>
+
+  <div class="why-grid">
+    <div class="why-box animate-box">10+ Years Experience</div>
+    <div class="why-box animate-box">Certified Experts</div>
+    <div class="why-box animate-box">Enterprise Security</div>
+    <div class="why-box animate-box">Agile Delivery</div>
+    <div class="why-box animate-box">24/7 Support</div>
+    <div class="why-box animate-box">Client-First Approach</div>
+  </div>
+</section>
+
+<!-- =====================================================
+8. CLIENTS
+===================================================== -->
+<section class="clients section-animate">
+  <h2 class="section-title animate-title">
+    Trusted <span class="highlight">By Clients</span>
+  </h2>
+
+  <div class="client-grid">
+    <div class="client-box animate-box">GlobalTech</div>
+    <div class="client-box animate-box">FinCore</div>
+    <div class="client-box animate-box">HealthNet</div>
+    <div class="client-box animate-box">Cloudify</div>
+    <div class="client-box animate-box">DataSphere</div>
+  </div>
+</section>
+
+<!-- =====================================================
+9. EXPERTS
+===================================================== -->
+<section class="experts section-animate">
+  <h2 class="section-title animate-title">
+    Meet <span class="highlight">Our Experts</span>
+  </h2>
+
+  <div class="expert-grid">
+    <div class="expert-box animate-box">
+      <h3>IT Architect</h3>
+      <p>Enterprise system design</p>
+    </div>
+
+    <div class="expert-box animate-box">
+      <h3>Cloud Engineer</h3>
+      <p>AWS, Azure & GCP</p>
+    </div>
+
+    <div class="expert-box animate-box">
+      <h3>Security Analyst</h3>
+      <p>Cyber threat protection</p>
+    </div>
+
+    <div class="expert-box animate-box">
+      <h3>AI Specialist</h3>
+      <p>Intelligent automation</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+10. PROJECTS
+===================================================== -->
+<section class="projects section-animate">
+  <h2 class="section-title animate-title">
+    Recent <span class="highlight">Projects</span>
+  </h2>
+
+  <div class="project-grid">
+    <div class="project-box animate-box">Enterprise ERP Platform</div>
+    <div class="project-box animate-box">Cloud Migration</div>
+    <div class="project-box animate-box">AI Analytics Dashboard</div>
+    <div class="project-box animate-box">Cyber Security Framework</div>
+  </div>
+<br>
+  <button class="btn btn-outline btn-animate"
+    onclick="location.href='404error.html'">
+    View Full Portfolio
+  </button>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-placeholder"></div>
+
+<script>
+  // Load header
+  fetch('header.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('header-placeholder').innerHTML = data;
+
+      // Header Interactions
+      const menuBtn = document.querySelector('.menu-btn');
+      const homeArrow = document.querySelector('.home-link span');
+
+      menuBtn?.addEventListener('click', () => {
+        document.getElementById('navBar').classList.toggle('active');
+      });
+
+      homeArrow?.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const li = event.target.closest('li');
+        li.classList.toggle('show-submenu');
+      });
+    });
+
+  // Load footer
+  fetch('footer.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer-placeholder').innerHTML = data;
+
+      // Subscribe button JS (after footer is loaded)
+      const subscribeBtn = document.getElementById('subscribeButton');
+      const emailInput = document.getElementById('newsletterEmail');
+      const emailError = document.getElementById('emailError');
+
+      subscribeBtn?.addEventListener('click', function(e) {
+        const email = emailInput.value.trim();
+        const valid = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+        if (valid.test(email)) {
+          // Redirect to 404error.html only if email is valid
+          window.location.href = '404error.html';
+        } else {
+          e.preventDefault();
+          emailError.style.display = 'block';
+          emailInput.style.border = '2px solid #ff7a00';
+        }
+      });
+
+      emailInput?.addEventListener('input', function() {
+        emailError.style.display = 'none';
+        emailInput.style.border = 'none';
+      });
+    });
+
+  // Animate service boxes on scroll
+  const serviceBoxes = document.querySelectorAll('.service-box');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, index) => {
+      if(entry.isIntersecting){
+        entry.target.style.animation = `fadeInUp 0.8s forwards`;
+        entry.target.style.animationDelay = `${index * 0.2}s`;
+      }
+    });
+  }, {threshold:0.2});
+  serviceBoxes.forEach(box => observer.observe(box));
+
+
+/* ================= PAGE LOADER TIMING ================= */
+window.addEventListener('load', () => {
+  const loader = document.getElementById('page-loader');
+
+  // Small delay for smooth UX (IT style)
+  setTimeout(() => {
+    loader.classList.add('hide');
+  }, 1200); // change timing here (1000–1500 best)
+});
+
+// animation
+
+
+const observerr = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      } else {
+        entry.target.classList.remove("show"); // works on scroll up
+      }
+    });
+  },
+  { threshold: 0.2 }
+);
+
+// Observe everything animated
+document.querySelectorAll(
+  ".section-animate, .animate-box, .animate-title, .animate-text, .animate-fade, .animate-left, .animate-right"
+).forEach(el => observerr.observe(el));
+
+
+</script>
+
+
+</body>
+</html>

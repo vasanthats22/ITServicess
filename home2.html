@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Services - Home Page 2</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+GLOBAL RESET & BASE
+===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #020617;
+  color: #ffffff;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Prevent horizontal scroll */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* =====================================================
+COMMON UTILITIES
+===================================================== */
+section {
+  padding: 100px 8%;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.highlight {
+  color: #4fd1c5;
+}
+
+.accent {
+  color: #f59e0b;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  text-align: center;
+  margin-bottom: 60px;
+  font-weight: 700;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* =====================================================
+SCROLL ANIMATIONS
+===================================================== */
+.section-animate,
+.animate-box,
+.animate-title,
+.animate-text,
+.animate-fade,
+.animate-left,
+.animate-right,
+.animate-up,
+.animate-delay-1,
+.animate-delay-2,
+.animate-delay-3 {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.9s cubic-bezier(.4,0,.2,1);
+}
+
+.animate-left {
+  transform: translateX(-80px);
+}
+
+.animate-right {
+  transform: translateX(80px);
+}
+
+.animate-up {
+  transform: translateY(40px);
+}
+
+.show {
+  opacity: 1 !important;
+  transform: translate(0, 0) !important;
+}
+
+/* =====================================================
+LOADING SCREEN
+===================================================== */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0a1f44, #001f2d);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#page-loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-box {
+  text-align: center;
+  color: #fff;
+  animation: fadeScale 1s ease forwards;
+}
+
+.loader-logo {
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  animation: glowText 2s infinite alternate;
+}
+
+.loader-bar {
+  width: 220px;
+  height: 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 auto 15px;
+}
+
+.loader-bar span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, #00aaff, #00ffaa);
+  animation: loadingBar 1.5s infinite;
+}
+
+.loader-box p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* =====================================================
+BUTTONS
+===================================================== */
+.btn {
+  padding: 16px 42px;
+  border-radius: 60px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4fd1c5, #38bdf8);
+  color: #000;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #4fd1c5;
+  color: #4fd1c5;
+}
+
+.btn-accent {
+  background: #f59e0b;
+  color: #000;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.btn:hover {
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 20px 50px rgba(79,209,197,0.5);
+}
+
+.btn-animate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 60px;
+  border: 2px solid rgba(255,255,255,0.4);
+  animation: pulse 2s infinite;
+}
+
+/* =====================================================
+SECTION 1: HERO WITH ANIMATED VIDEO
+===================================================== */
+.hero-section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  position: relative;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  /* background: linear-gradient(rgba(2,6,23,0.85), rgba(2,6,23,0.95)); */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.hero-title .line {
+  display: block;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.hero-title .line.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  margin: 30px auto;
+  opacity: 0.9;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+/* =====================================================
+SECTION 2: FLOATING FEATURES WITH IMAGES
+===================================================== */
+.floating-section {
+  background: linear-gradient(135deg, #020617, #061a2f);
+}
+
+.floating-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.floating-images {
+  position: relative;
+  height: 500px;
+}
+
+.floating-image {
+  position: absolute;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.image-1 {
+  width: 70%;
+  height: 70%;
+  top: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.image-2 {
+  width: 60%;
+  height: 60%;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.feature-box {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: 35px 25px;
+  text-align: center;
+  transition: all 0.45s ease;
+  border: 1px solid rgba(79,209,197,0.1);
+}
+
+.feature-box:hover {
+  transform: translateY(-15px) scale(1.04);
+  background: rgba(79,209,197,0.15);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  border-color: rgba(79,209,197,0.3);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  color: #4fd1c5;
+  margin-bottom: 20px;
+}
+
+/* =====================================================
+SECTION 3: IT SERVICES LIST
+===================================================== */
+.services-section {
+  background: linear-gradient(135deg, #0b132b, #1c2541);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 35px;
+}
+
+.service-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: 45px 30px;
+  text-align: center;
+  transition: all 0.45s ease;
+  border: 1px solid rgba(79,209,197,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  transform: translateY(-15px) scale(1.04);
+  background: rgba(79,209,197,0.15);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  border-color: rgba(79,209,197,0.3);
+}
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.7s ease;
+}
+
+.service-card:hover::after {
+  left: 100%;
+}
+
+.service-icon {
+  font-size: 3rem;
+  color: #4fd1c5;
+  margin-bottom: 25px;
+  display: inline-block;
+}
+
+.service-stats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.service-stat {
+  background: rgba(79,209,197,0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #4fd1c5;
+}
+
+/* =====================================================
+SECTION 4: PUBLIC POLLS
+===================================================== */
+.polls-section {
+  background: linear-gradient(135deg, #020617, #0b1c2d);
+}
+
+.polls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.poll-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: 40px 35px;
+  border: 1px solid rgba(79,209,197,0.1);
+  transition: all 0.45s ease;
+}
+
+.poll-card:hover {
+  transform: translateY(-10px);
+  background: rgba(79,209,197,0.1);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+.poll-question {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  color: #ffffff;
+}
+
+.poll-results {
+  margin-bottom: 25px;
+}
+
+.poll-option {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.poll-option:hover {
+  background: rgba(79,209,197,0.1);
+  transform: translateX(10px);
+}
+
+.option-letter {
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(135deg, #4fd1c5, #38bdf8);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.result-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #4fd1c5, #38bdf8);
+  width: 0;
+  transition: width 1.5s ease;
+}
+
+.option-percent {
+  min-width: 60px;
+  text-align: right;
+  font-weight: 600;
+  color: #4fd1c5;
+}
+
+.poll-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.total-votes {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+}
+
+.poll-status {
+  background: linear-gradient(135deg, #4fd1c5, #38bdf8);
+  color: #000;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* =====================================================
+SECTION 5: SUCCESS STORIES
+===================================================== */
+.stories-section {
+  background: linear-gradient(135deg, #0b132b, #1c1f3a);
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+}
+
+.story-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(79,209,197,0.1);
+  transition: all 0.45s ease;
+}
+
+.story-card:hover {
+  transform: translateY(-15px) scale(1.02);
+  background: rgba(79,209,197,0.1);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+}
+
+.story-image {
+  height: 250px;
+  position: relative;
+  overflow: hidden;
+}
+
+.story-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.story-card:hover .story-image img {
+  transform: scale(1.1);
+}
+
+.story-overlay {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.story-tag {
+  background: linear-gradient(135deg, #4fd1c5, #38bdf8);
+  color: #000;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.story-content {
+  padding: 35px;
+}
+
+.story-content h3 {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+.story-content p {
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.story-stats {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #4fd1c5, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: block;
+  line-height: 1;
+}
+
+.stat-label {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* =====================================================
+SECTION 6: TESTIMONIALS
+===================================================== */
+.testimonials-section {
+  background: linear-gradient(135deg, #020617, #0e1629);
+}
+
+.testimonial-slider {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.testimonial-cards {
+  position: relative;
+  height: 380px;
+}
+
+.testimonial-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: 45px;
+  border: 1px solid rgba(79,209,197,0.1);
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 0.6s ease;
+}
+
+.testimonial-card.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.client-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #4fd1c5;
+}
+
+.client-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.client-info h4 {
+  font-size: 1.4rem;
+  margin-bottom: 5px;
+  color: #ffffff;
+}
+
+.client-info p {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.95rem;
+}
+
+.quote-icon {
+  margin-left: auto;
+  font-size: 2.5rem;
+  color: #4fd1c5;
+  opacity: 0.7;
+}
+
+.testimonial-content {
+  margin-bottom: 25px;
+}
+
+.testimonial-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.9);
+  font-style: italic;
+}
+
+.testimonial-rating {
+  color: #f59e0b;
+  font-size: 1.2rem;
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.slider-btn {
+  width: 50px;
+  height: 50px;
+  background: rgba(79,209,197,0.1);
+  border: 1px solid rgba(79,209,197,0.3);
+  border-radius: 50%;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.slider-btn:hover {
+  background: #4fd1c5;
+  transform: scale(1.1);
+}
+
+.slider-dots {
+  display: flex;
+  gap: 12px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #4fd1c5;
+  transform: scale(1.3);
+}
+
+/* =====================================================
+SECTION 8: FINAL CTA
+===================================================== */
+.cta-section {
+  background: linear-gradient(135deg, #001f3f, #003366);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(79,209,197,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(245,158,11,0.1) 0%, transparent 50%);
+  animation: floatParticles 20s infinite linear;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.cta-description {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 40px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.cta-stats {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.cta-stat {
+  text-align: center;
+}
+
+.cta-stat .stat-number {
+  font-size: 2.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #4fd1c5, #f59e0b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: block;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.cta-stat .stat-label {
+  color: rgba(255,255,255,0.8);
+  font-size: 1rem;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* =====================================================
+ANIMATION KEYFRAMES
+===================================================== */
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px rgba(0,170,255,0.4); }
+  to   { text-shadow: 0 0 25px rgba(0,255,170,0.9); }
+}
+
+@keyframes loadingBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes floatParticles {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(20px, 20px) rotate(90deg); }
+  50% { transform: translate(0, 40px) rotate(180deg); }
+  75% { transform: translate(-20px, 20px) rotate(270deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+RESPONSIVE MEDIA QUERIES
+===================================================== */
+
+/* 1024px */
+@media (max-width: 1024px) {
+  section {
+    padding: 80px 6%;
+  }
+  
+  .floating-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .floating-images {
+    height: 400px;
+    order: -1;
+  }
+  
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .contact-info {
+    padding-right: 0;
+  }
+  
+  .polls-grid,
+  .stories-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* 768px */
+@media (max-width: 768px) {
+  section {
+    padding: 70px 5%;
+  }
+  
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-description {
+    font-size: 1.1rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .floating-images {
+    height: 350px;
+  }
+  
+  .services-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .testimonial-slider {
+    padding: 0 15px;
+  }
+  
+  .testimonial-card {
+    padding: 35px 25px;
+  }
+  
+  .testimonial-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  
+  .quote-icon {
+    margin: 0;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* 425px */
+@media (max-width: 425px) {
+  section {
+    padding: 60px 4%;
+  }
+  
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-description {
+    font-size: 1rem;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .floating-images {
+    height: 300px;
+  }
+  
+  .feature-box,
+  .service-card,
+  .poll-card,
+  .story-card,
+  .testimonial-card,
+  .contact-form {
+    padding: 30px 20px;
+  }
+  
+  .poll-option {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  
+  .option-percent {
+    text-align: left;
+  }
+  
+  .story-stats {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .cta-title {
+    font-size: 1.8rem;
+  }
+  
+  .cta-description {
+    font-size: 1rem;
+  }
+  
+  .cta-stats {
+    gap: 30px;
+  }
+  
+  .cta-stat .stat-number {
+    font-size: 2.2rem;
+  }
+}
+
+/* 375px */
+@media (max-width: 375px) {
+  .hero-title {
+    font-size: 1.8rem;
+  }
+  
+  .section-title {
+    font-size: 1.6rem;
+  }
+  
+  .feature-box h3,
+  .service-card h3,
+  .poll-question,
+  .story-content h3,
+  .testimonial-content p {
+    font-size: 1.2rem;
+  }
+  
+  .btn {
+    padding: 14px 30px;
+    font-size: 1rem;
+  }
+  
+  .floating-images {
+    height: 250px;
+  }
+}
+</style>
+</head>
+<body>
+
+    <!-- HEADER -->
+<div id="header-placeholder"></div>
+
+
+<!-- PAGE LOADER -->
+<div id="page-loader">
+  <div class="loader-box">
+    <div class="loader-logo">STACKLY IT</div>
+    <div class="loader-bar">
+      <span></span>
+    </div>
+    <p>Loading Advanced IT Solutions...</p>
+  </div>
+</div>
+
+<!-- SECTION 1: HERO WITH ANIMATED VIDEO -->
+<section class="hero-section section-animate">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="ITSERVICE.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span class="line animate-text">Transform Your Business With</span>
+      <span class="line highlight animate-text">Next-Gen IT Solutions</span>
+    </h1>
+
+    <p class="hero-description animate-fade">
+      We deliver enterprise-grade technology services that drive innovation, 
+      enhance security, and accelerate digital transformation for modern businesses.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="btn btn-primary btn-animate" onclick="window.location.href='402error.html'">
+        <span>Get Started Now</span>
+        <i class="fas fa-rocket"></i>
+      </button>
+      <button class="btn btn-secondary btn-animate" onclick="window.location.href='402error.html'">
+        <span>Explore Services</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: FLOATING FEATURES WITH IMAGES -->
+<section class="floating-section section-animate">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title animate-title">
+        Advanced <span class="highlight">IT Infrastructure</span> Solutions
+      </h2>
+      <p class="hero-description animate-fade">
+        We provide comprehensive IT services that empower businesses to thrive in the digital age.
+      </p>
+    </div>
+    
+    <div class="floating-content">
+      <div class="floating-text">
+        <div class="features-grid">
+          <div class="feature-box animate-box animate-delay-1">
+            <div class="feature-icon">
+              <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <h3>Cloud Migration</h3>
+            <p>Seamless transition to secure cloud environments</p>
+          </div>
+          
+          <div class="feature-box animate-box animate-delay-2">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Cybersecurity</h3>
+            <p>Enterprise-grade protection against threats</p>
+          </div>
+          
+          <div class="feature-box animate-box animate-delay-1">
+            <div class="feature-icon">
+              <i class="fas fa-robot"></i>
+            </div>
+            <h3>AI Integration</h3>
+            <p>Intelligent automation for business processes</p>
+          </div>
+          
+          <div class="feature-box animate-box animate-delay-2">
+            <div class="feature-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <h3>Data Analytics</h3>
+            <p>Actionable insights from your business data</p>
+          </div>
+        </div>
+        
+        <div class="text-center" style="margin-top: 40px;">
+          <button class="btn btn-accent btn-animate" onclick="window.location.href='402error.html'">
+            <span>View All Features</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="floating-images">
+        <div class="image-wrapper">
+          <img src="home1.webp" 
+               alt="IT Infrastructure" 
+               class="floating-image image-1 animate-left">
+          <img src="home21.webp" 
+               alt="Data Center" 
+               class="floating-image image-2 animate-right">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: IT SERVICES LIST -->
+<section class="services-section section-animate">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title animate-title">
+        Our <span class="highlight">IT Services</span> Portfolio
+      </h2>
+      <p class="hero-description animate-fade">
+        Comprehensive technology solutions designed to meet modern business challenges
+      </p>
+    </div>
+    
+    <div class="services-grid">
+      <div class="service-card animate-up animate-delay-1">
+        <div class="service-icon">
+          <i class="fas fa-cloud"></i>
+        </div>
+        <h3>Cloud Services</h3>
+        <p>Comprehensive cloud migration, management, and optimization services.</p>
+        <div class="service-stats">
+          <span class="service-stat">98% Uptime</span>
+          <span class="service-stat">24/7 Support</span>
+        </div>
+        <button class="btn btn-primary" onclick="window.location.href='402error.html'">
+          <span>Learn More</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+      
+      <div class="service-card animate-up animate-delay-2">
+        <div class="service-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Cybersecurity</h3>
+        <p>Advanced threat protection and security compliance solutions.</p>
+        <div class="service-stats">
+          <span class="service-stat">99.9% Security</span>
+          <span class="service-stat">Real-time Monitoring</span>
+        </div>
+        <button class="btn btn-primary" onclick="window.location.href='402error.html'">
+          <span>Learn More</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+      
+      <div class="service-card animate-up animate-delay-3">
+        <div class="service-icon">
+          <i class="fas fa-database"></i>
+        </div>
+        <h3>Data Management</h3>
+        <p>Secure data storage and backup solutions for business continuity.</p>
+        <div class="service-stats">
+          <span class="service-stat">99.9% Reliability</span>
+          <span class="service-stat">Automated Backup</span>
+        </div>
+        <button class="btn btn-primary" onclick="window.location.href='402error.html'">
+          <span>Learn More</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+      
+      <div class="service-card animate-up animate-delay-1">
+        <div class="service-icon">
+          <i class="fas fa-network-wired"></i>
+        </div>
+        <h3>Network Solutions</h3>
+        <p>Enterprise networking and connectivity optimization services.</p>
+        <div class="service-stats">
+          <span class="service-stat">Gbps Speeds</span>
+          <span class="service-stat">Zero Downtime</span>
+        </div>
+        <button class="btn btn-primary" onclick="window.location.href='402error.html'">
+          <span>Learn More</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: PUBLIC POLLS -->
+<section class="polls-section section-animate">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title animate-title">
+        IT Industry <span class="highlight">Insights & Polls</span>
+      </h2>
+      <p class="hero-description animate-fade">
+        See what IT professionals are voting on (results from public polls)
+      </p>
+    </div>
+    
+    <div class="polls-grid">
+      <div class="poll-card animate-left">
+        <h3 class="poll-question">Most Important IT Challenge in 2024?</h3>
+        <div class="poll-results">
+          <div class="poll-option">
+            <div class="option-info">
+              <span class="option-letter">A</span>
+              <span class="option-text">Cybersecurity Threats</span>
+            </div>
+            <div class="result-bar">
+              <div class="bar-fill" data-width="65"></div>
+            </div>
+            <span class="option-percent">65%</span>
+          </div>
+          <div class="poll-option">
+            <div class="option-info">
+              <span class="option-letter">B</span>
+              <span class="option-text">Cloud Migration</span>
+            </div>
+            <div class="result-bar">
+              <div class="bar-fill" data-width="20"></div>
+            </div>
+            <span class="option-percent">20%</span>
+          </div>
+          <div class="poll-option">
+            <div class="option-info">
+              <span class="option-letter">C</span>
+              <span class="option-text">AI Integration</span>
+            </div>
+            <div class="result-bar">
+              <div class="bar-fill" data-width="10"></div>
+            </div>
+            <span class="option-percent">10%</span>
+          </div>
+          <div class="poll-option">
+            <div class="option-info">
+              <span class="option-letter">D</span>
+              <span class="option-text">Skill Shortage</span>
+            </div>
+            <div class="result-bar">
+              <div class="bar-fill" data-width="5"></div>
+            </div>
+            <span class="option-percent">5%</span>
+          </div>
+        </div>
+        <div class="poll-footer">
+          <span class="total-votes">1,000 Total Votes</span>
+          <span class="poll-status">Results Finalized</span>
+        </div>
+      </div>
+      
+      <div class="poll-card animate-right">
+        <h3 class="poll-question">Preferred Cloud Service Provider?</h3>
+        <div class="poll-results">
+          <div class="poll-option">
+            <div class="option-info">
+              <span class="option-letter">A</span>
+              <span class="option-text">AWS</span>
+            </div>
+            <div class="result-bar">
+              <div class="bar-fill" data-width="45"></div>
+            </div>
+            <span class="option-percent">45%</span>
+          </div>
+          <div class="poll-option">
+            <div class="option-info">
+              <span class="option-letter">B</span>
+              <span class="option-text">Microsoft Azure</span>
+            </div>
+            <div class="result-bar">
+              <div class="bar-fill" data-width="35"></div>
+            </div>
+            <span class="option-percent">35%</span>
+          </div>
+          <div class="poll-option">
+            <div class="option-info">
+              <span class="option-letter">C</span>
+              <span class="option-text">Google Cloud</span>
+            </div>
+            <div class="result-bar">
+              <div class="bar-fill" data-width="15"></div>
+            </div>
+            <span class="option-percent">15%</span>
+          </div>
+          <div class="poll-option">
+            <div class="option-info">
+              <span class="option-letter">D</span>
+              <span class="option-text">Others</span>
+            </div>
+            <div class="result-bar">
+              <div class="bar-fill" data-width="5"></div>
+            </div>
+            <span class="option-percent">5%</span>
+          </div>
+        </div>
+        <div class="poll-footer">
+          <span class="total-votes">850 Total Votes</span>
+          <span class="poll-status">Results Finalized</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center" style="margin-top: 50px;">
+      <button class="btn btn-accent btn-animate" onclick="window.location.href='402error.html'">
+        <span>View All Polls</span>
+        <i class="fas fa-chart-bar"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: SUCCESS STORIES -->
+<section class="stories-section section-animate">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title animate-title">
+        Our <span class="highlight">Success Stories</span>
+      </h2>
+      <p class="hero-description animate-fade">
+        Real-world results from businesses we've transformed
+      </p>
+    </div>
+    
+    <div class="stories-grid">
+      <div class="story-card animate-left">
+        <div class="story-image">
+          <img src="home211.webp" 
+               alt="Cloud Transformation">
+          <div class="story-overlay">
+            <span class="story-tag">Cloud</span>
+          </div>
+        </div>
+        <div class="story-content">
+          <h3>Cloud Transformation Journey</h3>
+          <p>Migrated entire company infrastructure reducing operational costs by 45% while improving scalability.</p>
+          <div class="story-stats">
+            <div class="stat-item">
+              <div class="stat-number">45%</div>
+              <div class="stat-label">Cost Reduction</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">300%</div>
+              <div class="stat-label">Scalability</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="window.location.href='402error.html'">
+            <span>Read Case Study</span>
+            <i class="fas fa-book-open"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="story-card animate-right">
+        <div class="story-image">
+          <img src="home213.webp" 
+               alt="AI Automation">
+          <div class="story-overlay">
+            <span class="story-tag">AI</span>
+          </div>
+        </div>
+        <div class="story-content">
+          <h3>AI Automation Implementation</h3>
+          <p>Implemented intelligent automation systems increasing team productivity by 67%.</p>
+          <div class="story-stats">
+            <div class="stat-item">
+              <div class="stat-number">67%</div>
+              <div class="stat-label">Productivity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">92%</div>
+              <div class="stat-label">Error Reduction</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="window.location.href='402error.html'">
+            <span>Read Case Study</span>
+            <i class="fas fa-book-open"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: TESTIMONIALS -->
+<section class="testimonials-section section-animate">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title animate-title">
+        What Our <span class="highlight">Clients Say</span>
+      </h2>
+      <p class="hero-description animate-fade">
+        Trusted by industry leaders and innovative startups
+      </p>
+    </div>
+    
+    <div class="testimonial-slider">
+      <div class="testimonial-cards">
+        <div class="testimonial-card active">
+          <div class="testimonial-header">
+            <div class="client-avatar">
+              <img src="home23.webp" 
+                   alt="Client">
+            </div>
+            <div class="client-info">
+              <h4>John Anderson</h4>
+              <p>CTO, TechVision Inc.</p>
+            </div>
+            <div class="quote-icon">
+              <i class="fas fa-quote-right"></i>
+            </div>
+          </div>
+          <div class="testimonial-content">
+            <p>"Stackly IT transformed our entire infrastructure. Their cloud solutions reduced our costs by 40% while improving performance. The team is professional and responsive."</p>
+          </div>
+          <div class="testimonial-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="client-avatar">
+              <img src="home24.webp" 
+                   alt="Client">
+            </div>
+            <div class="client-info">
+              <h4>Sarah Miller</h4>
+              <p>CEO, DataFlow Systems</p>
+            </div>
+            <div class="quote-icon">
+              <i class="fas fa-quote-right"></i>
+            </div>
+          </div>
+          <div class="testimonial-content">
+            <p>"The cybersecurity implementation was flawless. We've had zero security breaches since deployment. Their 24/7 monitoring gives us peace of mind."</p>
+          </div>
+          <div class="testimonial-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="client-avatar">
+              <img src="cloud4.webp" 
+                   alt="Client">
+            </div>
+            <div class="client-info">
+              <h4>Michael Chen</h4>
+              <p>Director, InnovateCorp</p>
+            </div>
+            <div class="quote-icon">
+              <i class="fas fa-quote-right"></i>
+            </div>
+          </div>
+          <div class="testimonial-content">
+            <p>"Their AI automation solutions streamlined our workflows perfectly. We've seen a 60% increase in operational efficiency. Highly recommend!"</p>
+          </div>
+          <div class="testimonial-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+      </div>
+      
+      <div class="slider-controls">
+        <button class="slider-btn prev-btn">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="slider-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <button class="slider-btn next-btn">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: FINAL CTA -->
+<section class="cta-section section-animate">
+  <div class="cta-bg"></div>
+  
+  <div class="container">
+    <div class="cta-content">
+      <h2 class="cta-title animate-title">
+        Ready To Upgrade Your <span class="highlight">IT Infrastructure</span>?
+      </h2>
+      <p class="cta-description animate-fade">
+        Join 500+ satisfied clients who have transformed their businesses with our IT solutions.
+      </p>
+      
+      <div class="cta-stats">
+        <div class="cta-stat animate-up animate-delay-1">
+          <div class="stat-number" id="clients-count">0</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="cta-stat animate-up animate-delay-2">
+          <div class="stat-number" id="success-rate">0</div>
+          <div class="stat-label">Success Rate</div>
+        </div>
+        <div class="cta-stat animate-up animate-delay-3">
+          <div class="stat-number" id="support-hours">0</div>
+          <div class="stat-label">/7 Support</div>
+        </div>
+      </div>
+      
+      <div class="cta-buttons">
+        <button class="btn btn-primary btn-animate" onclick="window.location.href='402error.html'">
+          <span>Start Your Journey</span>
+          <i class="fas fa-rocket"></i>
+        </button>
+        <button class="btn btn-accent btn-animate" onclick="window.location.href='402error.html'">
+          <span>Schedule a Demo</span>
+          <i class="fas fa-calendar-alt"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-placeholder"></div>
+
+<script>
+
+    // Load header
+  fetch('header1.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('header-placeholder').innerHTML = data;
+
+      // Header Interactions
+      const menuBtn = document.querySelector('.menu-btn');
+      const homeArrow = document.querySelector('.home-link span');
+
+      menuBtn?.addEventListener('click', () => {
+        document.getElementById('navBar').classList.toggle('active');
+      });
+
+      homeArrow?.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const li = event.target.closest('li');
+        li.classList.toggle('show-submenu');
+      });
+    });
+
+  // Load footer
+  fetch('footer2.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer-placeholder').innerHTML = data;
+
+      // Subscribe button JS (after footer is loaded)
+      const subscribeBtn = document.getElementById('subscribeButton');
+      const emailInput = document.getElementById('newsletterEmail');
+      const emailError = document.getElementById('emailError');
+
+      subscribeBtn?.addEventListener('click', function(e) {
+        const email = emailInput.value.trim();
+        const valid = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+        if (valid.test(email)) {
+          // Redirect to 404error.html only if email is valid
+          window.location.href = '402error.html';
+        } else {
+          e.preventDefault();
+          emailError.style.display = 'block';
+          emailInput.style.border = '2px solid #ff7a00';
+        }
+      });
+
+      emailInput?.addEventListener('input', function() {
+        emailError.style.display = 'none';
+        emailInput.style.border = 'none';
+      });
+    });
+
+  // Animate service boxes on scroll
+  const serviceBoxes = document.querySelectorAll('.service-box');
+  const observerr = new IntersectionObserver(entries => {
+    entries.forEach((entry, index) => {
+      if(entry.isIntersecting){
+        entry.target.style.animation = `fadeInUp 0.8s forwards`;
+        entry.target.style.animationDelay = `${index * 0.2}s`;
+      }
+    });
+  }, {threshold:0.2});
+  serviceBoxes.forEach(box => observerr.observe(box));
+// ====== LOADING SCREEN ======
+window.addEventListener('load', () => {
+  const loader = document.getElementById('page-loader');
+  
+  setTimeout(() => {
+    loader.classList.add('hide');
+    
+    // Remove loader after animation
+    setTimeout(() => {
+      loader.style.display = 'none';
+    }, 500);
+  }, 1200);
+});
+
+// ====== SCROLL ANIMATIONS ======
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      } else {
+        entry.target.classList.remove("show");
+      }
+    });
+  },
+  { threshold: 0.2 }
+);
+
+// Observe all animated elements
+document.querySelectorAll(
+  ".section-animate, .animate-box, .animate-title, .animate-text, .animate-fade, .animate-left, .animate-right, .animate-up, .animate-delay-1, .animate-delay-2, .animate-delay-3"
+).forEach(el => observer.observe(el));
+
+// ====== STAGGERED ANIMATIONS ======
+document.querySelectorAll('.animate-delay-1').forEach((el, index) => {
+  el.style.transitionDelay = `${index * 0.1 + 0.2}s`;
+});
+
+document.querySelectorAll('.animate-delay-2').forEach((el, index) => {
+  el.style.transitionDelay = `${index * 0.1 + 0.4}s`;
+});
+
+document.querySelectorAll('.animate-delay-3').forEach((el, index) => {
+  el.style.transitionDelay = `${index * 0.1 + 0.6}s`;
+});
+
+// ====== HERO TEXT ANIMATION ======
+const heroLines = document.querySelectorAll('.hero-title .line');
+heroLines.forEach((line, index) => {
+  line.style.transitionDelay = `${0.3 + (index * 0.3)}s`;
+});
+
+// Trigger hero text animation after load
+setTimeout(() => {
+  heroLines.forEach(line => line.classList.add('show'));
+}, 1500);
+
+// ====== TESTIMONIAL SLIDER ======
+const testimonialCards = document.querySelectorAll('.testimonial-card');
+const dots = document.querySelectorAll('.dot');
+const prevBtn = document.querySelector('.prev-btn');
+const nextBtn = document.querySelector('.next-btn');
+let currentSlide = 0;
+
+function showSlide(index) {
+  // Hide all slides
+  testimonialCards.forEach(card => {
+    card.classList.remove('active');
+  });
+  
+  // Remove active class from all dots
+  dots.forEach(dot => {
+    dot.classList.remove('active');
+  });
+  
+  // Show current slide
+  testimonialCards[index].classList.add('active');
+  dots[index].classList.add('active');
+  currentSlide = index;
+}
+
+function nextSlide() {
+  let nextIndex = currentSlide + 1;
+  if (nextIndex >= testimonialCards.length) {
+    nextIndex = 0;
+  }
+  showSlide(nextIndex);
+}
+
+function prevSlide() {
+  let prevIndex = currentSlide - 1;
+  if (prevIndex < 0) {
+    prevIndex = testimonialCards.length - 1;
+  }
+  showSlide(prevIndex);
+}
+
+// Event listeners for buttons
+if (nextBtn) {
+  nextBtn.addEventListener('click', nextSlide);
+}
+
+if (prevBtn) {
+  prevBtn.addEventListener('click', prevSlide);
+}
+
+// Event listeners for dots
+dots.forEach((dot, index) => {
+  dot.addEventListener('click', () => {
+    showSlide(index);
+  });
+});
+
+// Auto slide every 5 seconds
+setInterval(nextSlide, 5000);
+
+// Show first slide
+showSlide(0);
+
+// ====== COUNT ANIMATIONS ======
+function animateCounter(element, target, duration = 2000) {
+  let start = 0;
+  const increment = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += increment;
+    if (start >= target) {
+      element.textContent = target;
+      clearInterval(timer);
+    } else {
+      element.textContent = Math.floor(start);
+    }
+  }, 16);
+}
+
+// Start count animations when in view
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(document.getElementById('clients-count'), 500);
+      animateCounter(document.getElementById('success-rate'), 98);
+      animateCounter(document.getElementById('support-hours'), 24);
+      countObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+// Observe CTA section for counters
+const ctaSection = document.querySelector('.cta-section');
+if (ctaSection) {
+  countObserver.observe(ctaSection);
+}
+
+// ====== POLL BAR ANIMATIONS ======
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const barFill = entry.target;
+      const width = barFill.getAttribute('data-width');
+      barFill.style.width = `${width}%`;
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+// Observe all poll bars
+document.querySelectorAll('.bar-fill').forEach(bar => {
+  barObserver.observe(bar);
+});
+
+// ====== BUTTON HOVER EFFECTS ======
+document.querySelectorAll('.btn').forEach(button => {
+  button.addEventListener('mouseenter', function(e) {
+    const x = e.clientX - e.target.getBoundingClientRect().left;
+    const y = e.clientY - e.target.getBoundingClientRect().top;
+    
+    const ripple = document.createElement('span');
+    ripple.classList.add('ripple-effect');
+    ripple.style.left = `${x}px`;
+    ripple.style.top = `${y}px`;
+    
+    this.appendChild(ripple);
+    
+    setTimeout(() => {
+      ripple.remove();
+    }, 600);
+  });
+});
+
+// ====== FORM VALIDATION ======
+const contactForm = document.querySelector('.contact-form-content');
+if (contactForm) {
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Simple validation
+    const inputs = this.querySelectorAll('input, textarea');
+    let isValid = true;
+    
+    inputs.forEach(input => {
+      if (!input.value.trim()) {
+        isValid = false;
+        input.style.borderColor = '#f59e0b';
+      } else {
+        input.style.borderColor = '';
+      }
+    });
+    
+    if (isValid) {
+      // Show success state
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.querySelector('span').textContent;
+      const originalIcon = submitBtn.querySelector('i').className;
+      
+      submitBtn.querySelector('span').textContent = 'Message Sent!';
+      submitBtn.querySelector('i').className = 'fas fa-check';
+      submitBtn.style.background = 'linear-gradient(135deg, #10b981, #047857)';
+      
+      // Reset after 2 seconds
+      setTimeout(() => {
+        submitBtn.querySelector('span').textContent = originalText;
+        submitBtn.querySelector('i').className = originalIcon;
+        submitBtn.style.background = 'linear-gradient(135deg, #4fd1c5, #38bdf8)';
+        contactForm.reset();
+      }, 2000);
+    }
+  });
+}
+
+// ====== FLOATING IMAGES ANIMATION ======
+function addFloatingAnimation() {
+  const images = document.querySelectorAll('.floating-image');
+  images.forEach((img, index) => {
+    img.style.animation = `float${index + 1} 6s ease-in-out infinite`;
+  });
+}
+
+// Add floating animation after images load
+window.addEventListener('load', addFloatingAnimation);
+
+// Add floating animation keyframes
+const styleSheet = document.createElement('style');
+styleSheet.textContent = `
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(1deg); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(-1deg); }
+  }
+`;
+document.head.appendChild(styleSheet);
+
+// ====== PREVENT HORIZONTAL SCROLL ======
+window.addEventListener('scroll', () => {
+  if (window.scrollX !== 0) {
+    window.scrollTo(0, window.scrollY);
+  }
+});
+
+// ====== WINDOW RESIZE HANDLER ======
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    // Reinitialize animations if needed
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+      barObserver.observe(bar);
+    });
+  }, 250);
+});
+</script>
+
+</body>
+</html>
